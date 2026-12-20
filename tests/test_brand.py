@@ -55,6 +55,7 @@ class ProfileTests(unittest.TestCase):
     def test_english(self):
         run = self.prepare()
         self.assertEqual(run.returncode,0,run.stderr)
+        self.assertTrue((self.out/".build").is_dir())
         self.assertIn('Connect browser', (self.out/'client-windows/Program.cs').read_text())
         self.assertIn('Check for updates', (self.out/'client/Sources/Updates.swift').read_text())
         for folder in ['client','client-windows','browser-extension']:
