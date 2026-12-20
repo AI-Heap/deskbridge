@@ -1,0 +1,9 @@
+{
+  "language": "en",
+  "name": "DeskBridge",
+  "stem": "DeskBridge",
+  "namespace": "org.deskbridge",
+  "vendor": "DeskBridge",
+  "server": "https://relay.example.invalid",
+  "extension_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtwbBXO98V7KaslDOtQucdOGCvIP9G1SpUcYOtxCN5Qz3qXzghyeIqQt2E8gZeK40yzRCi3TPAGVRGt7Rn+NVu0iK3XJ/M+p+NBATtf7CRyD+8URBauZ3sjKuqhk6xCJw6ks+dvVKJVdN02/lbYaRgnzHTMB4bIDcIbMPDpX7Izh7iRIbnS+EyYZZJK/Kiq/oXBrGAHQZAi11tfoYda2WpGATt2OzQWmSurmI9O5B8GARsQUFcW8RXMJuT9PyRnCy68tVAnpHrWaImX7vS4M7l8orNPSn6F8r2799ZwWrsgjboKha9f25A1xx2QXQCzIv3EANg1CiYq/GLNzWNoTCpwIDAQAB"
+}

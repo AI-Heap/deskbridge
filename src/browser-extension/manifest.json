@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "@@short@@ — управление браузером",
+  "version": "1.0.0",
+  "description": "Прямое локальное подключение браузера к @@name@@. Без облачного посредника.",
+  "key": "@@extension_key@@",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "nativeMessaging",
+    "debugger",
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "@@short@@",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "version_name": "1.0.0-journal3-sessions"
+}

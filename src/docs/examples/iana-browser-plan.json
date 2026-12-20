@@ -1,0 +1,1 @@
+{"version":1,"allowedOrigins":["https://www.iana.org"],"timeoutMs":60000,"steps":[{"op":"open","url":"https://www.iana.org/domains/reserved"},{"op":"clickLink","name":"Domains","url":"https://www.iana.org/domains"},{"op":"verify","url":"https://www.iana.org/domains","heading":"Domain Name Services"}]}

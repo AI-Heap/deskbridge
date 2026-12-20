@@ -1,0 +1,11 @@
+{
+  "timeout_seconds": 30,
+  "steps": [
+    {"action":"inspect"},
+    {"action":"assert","path":["tree","title"],"equals":"Expected title"},
+    {"action":"if","path":["tree","title"],"equals":"Expected title",
+     "then":[{"action":"repeat","count":2,"steps":[{"action":"key","key":"tab"}]}],
+     "else":[{"action":"assert","path":["tree","title"],"equals":"Expected title"}]},
+    {"action":"observe"}
+  ]
+}

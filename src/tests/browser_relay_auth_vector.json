@@ -1,0 +1,21 @@
+{
+  "fixture_token": "public-browser-relay-fixture-token",
+  "key": "9622959c454b5e3fcf00296bfe37537619244b92dc1a7756ee528afe03961966",
+  "fields": {
+    "keyId": "izzk-UqesmvXgWE-9at4oO",
+    "instanceId": "BwcHBwcHBwcHBwcHBwcHBw",
+    "sessionId": "CAgICAgICAgICAgICAgICA",
+    "clientNonce": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+    "serverNonce": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk",
+    "issuedAtMs": 1700000000000,
+    "expiresAtMs": 1700000015000,
+    "role": "extension",
+    "transport": "websocket",
+    "method": "GET",
+    "resource": "/extension",
+    "flow": "extension"
+  },
+  "server": "D9Qvedt9BzCP_Jv_YOq5n3_JVoQ9kTd5OpDYog5xDfU",
+  "client": "IMZtWNSgrH4ozp28-hFNMw_k0wCSX_GTKn3kEGK10Zk",
+  "accept": "rDox_GQRgzoGR_gzmFz74gH6hASER6cOgyWgSf2sqQU"
+}

@@ -1,0 +1,5 @@
+{
+  "extensionId": "@@extension_id@@",
+  "nativeHost": "@@namespace@@.@@lower@@_browser",
+  "protocol": 1
+}

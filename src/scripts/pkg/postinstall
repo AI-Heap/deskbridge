@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+[ "${3:-}" = / ] || exit 0
+scripts=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+app='/Applications/@@name@@.app'
+. "$scripts/runtime.sh"
+# Fail rather than return an obsolete instance if a login item raced installation.
+@@lower@@_stop "$app"
+/usr/bin/codesign --verify --deep --strict "$app"
+/usr/bin/codesign --verify -R "$(cat "$scripts/SigningRequirement.txt")" "$app"
+version=$(cat "$scripts/version")
+build=$(cat "$scripts/build")
+[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "$version" ]
+[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")" = "$build" ]
+uid=$(/usr/bin/stat -f %u /dev/console)
+case "$uid" in ''|*[!0-9]*|0) echo 'No logged-in desktop user; launch deferred until login.'; exit 0;; esac
+# Installer runs as root. Launch only in the console user's GUI bootstrap,
+# with that user's credentials; never initialize the client's Keychain as root.
+helper_dir=$(/usr/bin/mktemp -d /private/tmp/@@lower@@-installer.XXXXXX)
+trap '/bin/rm -rf "$helper_dir"' EXIT HUP INT TERM
+/bin/cp "$scripts/launch-client" "$helper_dir/launch-client"
+/bin/chmod 755 "$helper_dir" "$helper_dir/launch-client"
+/bin/launchctl asuser "$uid" /usr/bin/sudo -n -H -u "#$uid" -- "$helper_dir/launch-client" "$app" "$version" "$build"

@@ -1,0 +1,11 @@
+{
+  "device_id": "ENROLLED_DEVICE_ID",
+  "token": "DEVICE_TOKEN_FROM_AUTHENTICATED_ENROLLMENT",
+  "endpoints": ["@@server@@"],
+  "workspace": "/Users/USERNAME/dev/@@lower@@_projects/computer-agent",
+  "allowed_roots": ["/Users/USERNAME/dev/@@lower@@_projects"],
+  "tunnel_hosts": ["127.0.0.1", "::1", "localhost"],
+  "state_dir": "/Users/USERNAME/dev/@@lower@@_projects/computer-agent/.state/device",
+  "basic_user": "INGRESS_USER",
+  "basic_password": "INGRESS_PASSWORD"
+}

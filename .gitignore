@@ -1,0 +1,13 @@
+.build/
+dist/
+.signing/
+.state/
+.venv/
+*.key
+*.p12
+*.pfx
+*.token
+*.sqlite*
+__pycache__/
+node_modules/
+.DS_Store
