@@ -4,7 +4,15 @@ import Foundation
 struct AgentConfig { let token: String }
 enum AgentError: Error { case message(String) }
 struct BrowserBridgeTransport { static let extensionOrigin="chrome-extension://kcdjddhmeafeomebliikmbpblkmkfoig" }
-final class ConnectionManager { func load() throws -> AgentConfig? { fatalError("Fixture must never read a real Keychain") } }
+enum BrowserWakePolicy {
+    static func allowed() -> Bool { fatalError("Fixture must never query wake state") }
+}
+struct KeychainConnectionStore {
+    init(interactionAllowed: Bool) { fatalError("Fixture must never access Keychain") }
+}
+final class ConnectionManager {
+    init(store: KeychainConnectionStore) {}
+    func load() throws -> AgentConfig? { fatalError("Fixture must never read a real Keychain") } }
 func jsonData(_ value: Any) throws -> Data { try JSONSerialization.data(withJSONObject:value,options:[.sortedKeys]) }
 func dictionary(_ data: Data) throws -> [String: Any] { try JSONSerialization.jsonObject(with:data) as! [String:Any] }
 func expect(_ value: Bool,_ message:String) { if !value { fatalError(message) } }

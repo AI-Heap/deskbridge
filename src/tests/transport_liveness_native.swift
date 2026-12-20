@@ -192,8 +192,8 @@ Task {
         let routeEngine = try AgentEngine(config:routeConfig, socketFactory:{ routes.socket($0) },
                                          httpLoader:{ try routes.http($0) }, timing:routeTiming) { routeStatus.add($0) }
         let routeRun = Task { await routeEngine.run() }
-        try await settle { routeStatus.last.contains("Подключён · WSS · fallback-a.invalid") }
-        try require(routeStatus.contains("Подключён · HTTPS polling · fallback-b.invalid"),"Full run never accepted HTTP fallback")
+        try await settle { routeStatus.last.contains("Подключён" + " · WSS · fallback-a.invalid") }
+        try require(routeStatus.contains("Подключён" + " · HTTPS polling · fallback-b.invalid"),"Full run never accepted HTTP fallback")
         let events = routes.trace
         let expected = ["wss:fallback-a.invalid:1", "http:fallback-a.invalid", "wss:fallback-b.invalid:1", "http:fallback-b.invalid", "wss:fallback-a.invalid:2"]
         var previous = -1

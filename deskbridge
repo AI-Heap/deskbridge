@@ -74,7 +74,7 @@ def render(folder, out):
         target = path(str(f.relative_to(src)))
         target.parent.mkdir(parents=True,exist_ok=True)
         s = f.read_bytes().decode()
-        if pattern and f.suffix in ('.cs','.swift','.json','.html','.js','.plist','.csproj','.py') and ('tests' not in f.parts or f.name=='updates_native.swift'):
+        if pattern and f.suffix in ('.cs','.swift','.json','.html','.js','.plist','.csproj','.py') and ('tests' not in f.parts or f.name in ('updates_native.swift','transport_liveness_native.swift')):
             s = pattern.sub(lambda m:translations[m[0]],s)
         if pattern and f.name=='updates_native.swift':
             s = s.replace('"Завершите текущие команды"', '"Finish current commands"')
