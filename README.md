@@ -115,3 +115,8 @@ compilation and packaging.
 Third-party notices accompany the [driver ABI](src/client/CuaDriverABI/LICENSE),
 [cursor](src/client/Resources/ThirdParty/CUA-CURSOR-LICENSE.txt) and
 [OpenScreens adaptation](src/docs/third-party/OpenScreens-LICENSE.txt).
+
+## License
+
+DeskBridge is available under the [Apache License 2.0](LICENSE).
+Third-party components retain their respective licenses listed above.
