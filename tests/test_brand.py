@@ -13,7 +13,12 @@ class ProfileTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.folder = Path(tmp.name)
+        self.folder = Path(tmp.name)/'.build'
+        self.core = self.folder/'core'
+        self.core.mkdir(parents=True)
+        for name in ('src','locales'):
+            shutil.copytree(ROOT/name,self.core/name)
+        shutil.copy2(ROOT/'deskbridge',self.core/'deskbridge')
         self.brand = self.folder/'brand'
         shutil.copytree(ROOT/'brands/default', self.brand)
         self.config = json.loads((self.brand/'brand.json').read_text())
@@ -21,7 +26,7 @@ class ProfileTests(unittest.TestCase):
 
     def prepare(self, **changes):
         (self.brand/'brand.json').write_text(json.dumps(self.config | changes))
-        return subprocess.run([ROOT/'deskbridge','prepare','--brand',self.brand,'--out',self.out],
+        return subprocess.run([self.core/'deskbridge','prepare','--brand',self.brand,'--out',self.out],
                               capture_output=True, text=True)
 
     def test_isolation(self):

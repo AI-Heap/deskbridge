@@ -67,7 +67,7 @@ def render(folder, out):
     def path(name):
         return out/name.replace('DeskBridge',b['stem'])
     for f in sorted(src.rglob('*')):
-        if not f.is_file() or any(x in f.parts for x in ('node_modules','__pycache__','.build','.venv')):
+        if not f.is_file() or any(x in f.relative_to(src).parts for x in ('node_modules','__pycache__','.build','.venv')):
             continue
         if f.is_symlink():
             raise ValueError('Unexpected symlink')
